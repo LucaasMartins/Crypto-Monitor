@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CryptoMonitor</AssemblyName>
+    <RootNamespace>CryptoMonitor</RootNamespace>
+    <!--<ApplicationIcon>crypto.ico</ApplicationIcon>-->
+    <Platforms>AnyCPU</Platforms>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Nenhuma dependência externa necessária!
+       System.Net.Http, System.Net.WebSockets e System.Text.Json
+       já fazem parte do .NET 8 SDK. -->
+
+</Project>

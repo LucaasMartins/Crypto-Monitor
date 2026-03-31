@@ -1,0 +1,385 @@
+<Window x:Class="CryptoMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🪙 Crypto Monitor — Binance" Height="720" Width="1100"
+        Background="#0D1117" WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#21262D"/>
+            <Setter Property="Foreground" Value="#C9D1D9"/>
+            <Setter Property="BorderBrush" Value="#30363D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#30363D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#238636"/>
+            <Setter Property="BorderBrush" Value="#2EA043"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2EA043"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="RedButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#DA3633"/>
+            <Setter Property="BorderBrush" Value="#F85149"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F85149"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#161B22"/>
+            <Setter Property="BorderBrush" Value="#30363D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#0D1117"/>
+            <Setter Property="Foreground" Value="#C9D1D9"/>
+            <Setter Property="BorderBrush" Value="#30363D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="CaretBrush" Value="#58A6FF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost" Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#58A6FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#C9D1D9"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="Transparent"/>
+            <Setter Property="AlternatingRowBackground" Value="#0A0F15"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#21262D"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="ColumnHeaderStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#161B22"/>
+                        <Setter Property="Foreground" Value="#8B949E"/>
+                        <Setter Property="Padding" Value="12,8"/>
+                        <Setter Property="FontSize" Value="11"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="BorderBrush" Value="#30363D"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="CellStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="12,8"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="DataGridCell">
+                                    <Border Padding="{TemplateBinding Padding}"
+                                            Background="{TemplateBinding Background}">
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#21262D"/>
+                                <Setter Property="Foreground" Value="#58A6FF"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,0,0,1">
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🪙" FontSize="22" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Crypto Monitor" FontSize="18" FontWeight="Bold"
+                               Foreground="#C9D1D9" VerticalAlignment="Center"/>
+                    <TextBlock Text="  ·  Binance Real-Time" FontSize="13"
+                               Foreground="#8B949E" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="#DA3633"
+                             VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="StatusText" Text="Desconectado" Foreground="#8B949E"
+                               FontSize="12" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                    <Button x:Name="BtnConnect" Content="▶  Conectar" Style="{StaticResource GreenButton}"
+                            FontSize="13" Click="BtnConnect_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnDisconnect" Content="⏹  Parar" Style="{StaticResource RedButton}"
+                            FontSize="13" IsEnabled="False" Click="BtnDisconnect_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Prices Table -->
+            <Grid Grid.Column="0" Margin="0,0,12,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search + Add Symbol -->
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0" Margin="0,0,8,0">
+                            <TextBox x:Name="TxtSearch" Style="{StaticResource InputStyle}"
+                                     FontSize="13" TextChanged="TxtSearch_TextChanged"/>
+                            <TextBlock Text="🔍  Buscar símbolo..." Foreground="#484F58" FontSize="13"
+                                       IsHitTestVisible="False" VerticalAlignment="Center" Margin="10,0,0,0"
+                                       x:Name="SearchPlaceholder"/>
+                        </Grid>
+                        <TextBox x:Name="TxtNewSymbol" Grid.Column="1" Style="{StaticResource InputStyle}"
+                                 FontSize="13" Margin="0,0,8,0"
+                                 CharacterCasing="Upper" MaxLength="12"
+                                 ToolTip="Ex: BTCUSDT, ETHUSDT"/>
+                        <Button Grid.Column="2" Content="＋ Adicionar" Style="{StaticResource GreenButton}"
+                                FontSize="12" Click="BtnAddSymbol_Click"/>
+                    </Grid>
+                </Border>
+
+                <!-- DataGrid -->
+                <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="0">
+                    <DataGrid x:Name="GridPrices">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="SÍMBOLO" Binding="{Binding Symbol}" Width="110" FontWeight="SemiBold"/>
+                            <DataGridTemplateColumn Header="PREÇO (USDT)" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PriceFormatted}"
+                                                   Foreground="{Binding PriceColor}"
+                                                   FontWeight="SemiBold" FontFamily="Consolas" FontSize="13"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="VAR. 24H" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ChangeFormatted}"
+                                                   Foreground="{Binding ChangeColor}"
+                                                   FontWeight="SemiBold"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="VOLUME 24H" Binding="{Binding VolumeFormatted}" Width="*"/>
+                            <DataGridTextColumn Header="ATUALIZADO" Binding="{Binding LastUpdated}" Width="90"/>
+                            <DataGridTemplateColumn Header="" Width="36">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✕" Tag="{Binding Symbol}" Click="BtnRemoveSymbol_Click"
+                                                Foreground="#484F58" FontSize="12" Cursor="Hand">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Background" Value="Transparent"/>
+                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                    <Style.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter Property="Foreground" Value="#F85149"/>
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- Right Panel -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Alert Config -->
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="🔔 Criar Alerta" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="#C9D1D9" Margin="0,0,0,12"/>
+                        <TextBlock Text="Símbolo" Foreground="#8B949E" FontSize="11" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtAlertSymbol" Style="{StaticResource InputStyle}"
+                                 FontSize="13" CharacterCasing="Upper" Margin="0,0,0,10" MaxLength="12"/>
+                        <TextBlock Text="Condição" Foreground="#8B949E" FontSize="11" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="CmbAlertCondition" Margin="0,0,0,10" Padding="8,6" FontSize="13"
+                                  Background="#0D1117" Foreground="#C9D1D9" BorderBrush="#30363D">
+                            <ComboBoxItem Content="Preço acima de ▲" IsSelected="True"/>
+                            <ComboBoxItem Content="Preço abaixo de ▼"/>
+                        </ComboBox>
+                        <TextBlock Text="Valor (USDT)" Foreground="#8B949E" FontSize="11" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtAlertPrice" Style="{StaticResource InputStyle}"
+                                 FontSize="13" Margin="0,0,0,12"/>
+                        <Button Content="＋ Adicionar Alerta" Style="{StaticResource GreenButton}"
+                                FontSize="13" Click="BtnAddAlert_Click" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Active Alerts -->
+                <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="⚡ Alertas Ativos" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#C9D1D9"/>
+                            <TextBlock x:Name="AlertCount" Text="0 alertas" HorizontalAlignment="Right"
+                                       Foreground="#8B949E" FontSize="11" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl x:Name="AlertsList" MaxHeight="160">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#0D1117" BorderBrush="#30363D" BorderThickness="1"
+                                            CornerRadius="6" Padding="10,8" Margin="0,0,0,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Symbol}" Foreground="#58A6FF"
+                                                           FontWeight="SemiBold" FontSize="12"/>
+                                                <TextBlock Text="{Binding Description}" Foreground="#8B949E"
+                                                           FontSize="11"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="1" Content="✕" Tag="{Binding Id}"
+                                                    Click="BtnRemoveAlert_Click" Foreground="#484F58"
+                                                    FontSize="11" Cursor="Hand">
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+                                                        <Setter Property="Background" Value="Transparent"/>
+                                                        <Setter Property="BorderThickness" Value="0"/>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="Foreground" Value="#F85149"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Log -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="📋 Log de Eventos" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#C9D1D9"/>
+                            <Button Content="Limpar" HorizontalAlignment="Right"
+                                    Style="{StaticResource ModernButton}"
+                                    FontSize="11" Padding="8,3" Click="BtnClearLog_Click"/>
+                        </Grid>
+                        <ScrollViewer Grid.Row="1" x:Name="LogScroller" VerticalScrollBarVisibility="Auto" MaxHeight="200">
+                            <ItemsControl x:Name="LogList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Foreground="#8B949E" FontSize="11"
+                                                   FontFamily="Consolas" TextWrapping="Wrap" Margin="0,1"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="#161B22" BorderBrush="#30363D" BorderThickness="0,1,0,0" Padding="16,8">
+            <Grid>
+                <TextBlock x:Name="TxtStatus" Text="Pronto. Clique em Conectar para iniciar."
+                           Foreground="#8B949E" FontSize="11"/>
+                <TextBlock x:Name="TxtLastUpdate" HorizontalAlignment="Right"
+                           Foreground="#484F58" FontSize="11"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
